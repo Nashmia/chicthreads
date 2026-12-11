@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+/* Chic Threads design tokens */
+@theme {
+  --color-ink: #0e0e0c;
+  --color-paper: #edebe6;
+  --color-orange: #ff5b1f;
+  --color-card: #f6f5f1;
+  --color-rust: #c2410c;
+  --color-body: #3a3935;
+  --color-mute: #55534e;
+  --color-stone: #b5b2ab;
+  --color-sand: #cfccc5;
+  --color-line: #2a2926;
+
+  --animate-marquee: marquee 28s linear infinite;
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+}
+
+/* fonts come from next/font (see app/layout.tsx) */
+@theme inline {
+  --font-display: var(--font-anton), Impact, sans-serif;
+  --font-mono: var(--font-space-mono), monospace;
+  --font-sans: var(--font-inter), "Helvetica Neue", Arial, sans-serif;
+}
+
+/* black button that turns safety orange on hover */
+@utility btn-ink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  &:hover {
+    background: var(--color-orange);
+    color: var(--color-ink);
+  }
+}
+
+@layer base {
+  body {
+    margin: 0;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+  a {
+    color: inherit;
+  }
+  a:hover {
+    color: var(--color-orange);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-orange);
+    outline-offset: 2px;
+  }
+}
