@@ -9,7 +9,7 @@ export default function Hero({ children }: { children?: ReactNode }) {
         <div className="flex flex-col justify-between gap-10">
           <div className="flex justify-between gap-4 border-t-2 border-ink pt-3 font-mono text-[13px] font-bold uppercase tracking-[0.08em]">
             <span>Collection 01 / SS26</span>
-            <span>Est. [YEAR]</span>
+            <span>Spring / Summer</span>
           </div>
           <h1 className="m-0 font-display text-[clamp(84px,12vw,184px)] font-normal uppercase leading-[0.86] tracking-[-0.01em]">
             Chic

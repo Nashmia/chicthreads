@@ -6,6 +6,7 @@ const REVIEWS = [
   { bought: "Classic Black Tee", dark: false },
 ];
 
+// Not rendered yet: needs real reviews in place of the [PLACEHOLDER] text.
 export default function Reviews() {
   return (
     <section id="reviews" className="border-t-2 border-ink">

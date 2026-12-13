@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 
-const ITEMS = ["SS26 out now", "Free shipping over [AMOUNT]", "30-day free returns", "Made to last, worn daily"];
+const ITEMS = ["SS26 out now", "8 pieces, 6 fabrics", "30-day free returns", "Made to last, worn daily"];
 
 export default function Ticker() {
   return (

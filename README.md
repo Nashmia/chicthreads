@@ -21,4 +21,4 @@ npm run lint
 
 This is a demo store: checkout takes no payment, and login accepts any email and never saves the password.
 
-Text in square brackets, like `[NUMBER]` or `[Customer name]`, is placeholder copy to replace with real figures and reviews.
+The reviews section (`src/components/Reviews.tsx`) is built but not shown on the home page. Fill in its `[PLACEHOLDER]` text with real reviews, then add `<Reviews />` back to `src/app/page.tsx`.

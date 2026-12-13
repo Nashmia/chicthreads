@@ -1,7 +1,7 @@
 const INFO = [
   { title: "Made to last", text: "Dense fabrics and reinforced seams. Worn daily, not once." },
   { title: "8 pieces", text: "Cotton, denim, nylon, fleece, jersey and piqué. Nothing extra." },
-  { title: "Free shipping", text: "On every order over [AMOUNT], delivered in [X] days." },
+  { title: "Easy to layer", text: "Tees, hoodies and jackets made to be worn together." },
   { title: "30-day returns", text: "Doesn't fit right? Send it back free within 30 days." },
 ];
 

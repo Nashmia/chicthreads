@@ -17,7 +17,6 @@ export default function Navbar() {
         </Link>
         <div className="flex flex-wrap items-center gap-x-7 gap-y-3 font-mono text-sm font-bold uppercase tracking-[0.04em]">
           <Link href="/#edit" className="no-underline">Shop</Link>
-          <Link href="/#reviews" className="no-underline">Reviews</Link>
           <Link href="/about" className="no-underline">About</Link>
           {user ? (
             <button type="button" onClick={logout} className="cursor-pointer uppercase hover:text-orange">
