@@ -1,7 +1,8 @@
 "use client";
 
-import { createContext, useContext, useState, type ReactNode } from "react";
+import { createContext, useContext, type ReactNode } from "react";
 import { getProductById, type Product } from "@/data/products";
+import { createBrowserStore } from "@/lib/browserStore";
 
 type CartItem = { id: number; quantity: number };
 type CartLine = CartItem & { product: Product };
@@ -19,8 +20,21 @@ type CartContextValue = {
 
 const CartContext = createContext<CartContextValue | null>(null);
 
+const NO_ITEMS: CartItem[] = [];
+
+// drops saved lines that are malformed or whose product no longer exists
+const cartStore = createBrowserStore<CartItem[]>("cart", NO_ITEMS, (saved) =>
+  Array.isArray(saved)
+    ? saved.filter((item) => getProductById(item?.id) && Number.isInteger(item.quantity) && item.quantity > 0)
+    : NO_ITEMS
+);
+
+function setCartItems(update: (items: CartItem[]) => CartItem[]) {
+  cartStore.set(update(cartStore.get()));
+}
+
 export default function CartProvider({ children }: { children: ReactNode }) {
-  const [cartItems, setCartItems] = useState<CartItem[]>([]);
+  const cartItems = cartStore.useValue();
 
   function addToCart(productId: number) {
     setCartItems((items) =>
@@ -62,7 +76,7 @@ export default function CartProvider({ children }: { children: ReactNode }) {
         updateQuantity,
         getCartItemsWithProducts,
         getCartTotal,
-        clearCart: () => setCartItems([]),
+        clearCart: () => cartStore.set(NO_ITEMS),
       }}
     >
       {children}

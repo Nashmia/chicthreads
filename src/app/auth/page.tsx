@@ -15,20 +15,18 @@ const fieldError = "font-mono text-xs font-bold text-rust";
 
 export default function AuthPage() {
   const [mode, setMode] = useState<"signup" | "login">("signup");
-  const [error, setError] = useState<string | null>(null);
   const router = useRouter();
-  const { signUp, login } = useAuth();
+  const { signIn } = useAuth();
   const {
     register,
     handleSubmit,
     formState: { errors },
   } = useForm<FormValues>();
 
-  function onSubmit({ email, password }: FormValues) {
-    setError(null);
-    const result = mode === "signup" ? signUp(email, password) : login(email, password);
-    if (result.success) router.push("/");
-    else setError(result.error);
+  // the password is only there to show the form; it is never saved or checked
+  function onSubmit({ email }: FormValues) {
+    signIn(email);
+    router.push("/");
   }
 
   const isSignup = mode === "signup";
@@ -38,11 +36,9 @@ export default function AuthPage() {
       <PageTitle label={isSignup ? "(New here)" : "(Welcome back)"}>{isSignup ? "Sign up" : "Login"}</PageTitle>
 
       <form className="flex flex-col gap-6" onSubmit={handleSubmit(onSubmit)} noValidate>
-        {error && (
-          <div role="alert" className="border-2 border-ink bg-orange px-4 py-3 font-mono text-sm font-bold uppercase">
-            {error}
-          </div>
-        )}
+        <p className="m-0 border-2 border-ink bg-orange px-4 py-3 font-mono text-sm font-bold">
+          Demo login: any email and made-up password will work. Your password is never saved.
+        </p>
         <div className="flex flex-col gap-2">
           <label className={label} htmlFor="email">Email</label>
           <input id="email" type="email" autoComplete="email" className={input} {...register("email", { required: "Email is required" })} />
@@ -72,10 +68,7 @@ export default function AuthPage() {
         {isSignup ? "Already have an account? " : "Don't have an account? "}
         <button
           type="button"
-          onClick={() => {
-            setError(null);
-            setMode(isSignup ? "login" : "signup");
-          }}
+          onClick={() => setMode(isSignup ? "login" : "signup")}
           className="cursor-pointer font-mono font-bold uppercase text-ink underline hover:text-orange"
         >
           {isSignup ? "Login" : "Sign up"}

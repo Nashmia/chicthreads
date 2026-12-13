@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Anton, Inter, Space_Mono } from "next/font/google";
 import type { ReactNode } from "react";
+import DemoNotice from "@/components/DemoNotice";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import Providers from "@/components/Providers";
@@ -22,6 +23,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en" className={`${anton.variable} ${spaceMono.variable} ${inter.variable}`}>
       <body>
         <Providers>
+          <DemoNotice />
           <Ticker />
           <Navbar />
           <main>{children}</main>

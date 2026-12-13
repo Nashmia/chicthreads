@@ -27,7 +27,7 @@ export default function CheckoutPage() {
 
       {placed && (
         <div role="status" className="mb-8 border-2 border-ink bg-orange px-5 py-4 font-mono text-sm font-bold uppercase">
-          Order placed. Thanks for shopping Chic Threads.
+          Demo order complete. Nothing was charged and nothing will ship.
         </div>
       )}
 
@@ -82,8 +82,9 @@ export default function CheckoutPage() {
               <span>{formatPrice(total)}</span>
             </div>
             <button type="button" onClick={placeOrder} className="btn-ink min-h-[56px] border-orange bg-orange text-[15px] tracking-[0.06em] text-ink hover:bg-paper">
-              Place order
+              Place demo order
             </button>
+            <p className="m-0 font-mono text-xs text-stone">Demo store: you won&apos;t be charged and nothing will ship.</p>
           </aside>
         </div>
       )}
